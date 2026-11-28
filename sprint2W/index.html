@@ -36,15 +36,92 @@
 
     <article class="apartat" id="apartat1">
       <h2>1. Processos, formateig, particions, usuaris i permisos, còpies i tasques programades · Windows 10 </h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-         tempor incididunt ut labore et dolore magna aliqua. El gestor de
-         paquets permet <strong>instal·lar, actualitzar i eliminar</strong>
-         programari de manera controlada.</p>
-      <ul>
-        <li>Actualitzar la llista de paquets disponibles.</li>
-        <li>Instal·lar un paquet nou.</li>
-        <li>Eliminar un paquet que ja no es fa servir.</li>
-      </ul>
+
+        <h1>El duel · Windows contra Ubuntu</h1>
+
+            <h2>0 Preparar el Ring</h2>
+            <ol>
+              <li>S'obre l'Explorador d'arxius a l'apartat <em>Este equipo</em>.</li>
+              <li>Es comprova la presència del disc principal del sistema (<code>Disco local (C:)</code> de 49,4 GB) i d'una unitat addicional preparada per a la pràctica (<code>PROVES (E:)</code> d'aproximadament 1 GB).</li>
+            </ol>
+            <img src="Pràctica el duel/image3.png" alt="Explorador d'arxius - Este equipo">
+          
+            <h2>1 Assalt a processos</h2>
+            <ol>
+              <li>Mitjançant l'<strong>Administrador de tasques</strong> (pestanya <em>Detalles</em>) i el <strong>Monitor de recursos</strong>, s'identifica el procés <code>powershell.exe</code> (PID <code>6700</code>) en estat <em>Suspendido</em> i se'n revisa el menú contextual (finalitzar arbre de processos, establir prioritat, analitzar cadena d'espera, etc.).</li>
+            </ol>
+            <img src="Pràctica el duel/image5.png" alt="Administrador de tasques - Detalles">
+            <ol start="2">
+              <li>S'obté la primera paraula clau: <strong>+1000</strong></li>
+            </ol>
+            <img src="Pràctica el duel/image7.png" alt="PowerShell Clau Assalt 1">
+            <img src="Pràctica el duel/image9.png" alt="Monitor de recursos">
+            <ol start="3">
+              <li>A la pestanya <em>Inicio</em> de l'Administrador de tasques, es verifica l'impacte d'arrencada dels programes habilitats (com <em>Microsoft OneDrive</em> amb impacte alt i <em>Windows Security</em> amb impacte baix).</li>
+            </ol>
+            <img src="Pràctica el duel/image16.png" alt="Administrador de tasques - Inicio">
+          
+            <h2>2 Assalt 2 · Formateig</h2>
+            <ol>
+              <li>Abans de l'incident, es calcula i desa el hash SHA-256 dels fitxers originals de la unitat <code>E:\</code> (<code>apunts.pdf</code> i <code>foto.jpg</code>) a <code>C:\duel\originals.txt</code>.</li>
+              <li>Es valida la prova executant <code>C:\duel\porta.ps1 2</code> i s'obté la segona paraula clau: <strong>D'AURA</strong>.</li>
+            </ol>
+            <img src="Pràctica el duel/image13.png" alt="PowerShell Hashes i Clau 2">
+            <ol start="3">
+              <li>Després de recuperar les dades al directori <code>C:\duel\recup_dir.1\</code>, es tornen a calcular els seus hashes amb <code>Get-FileHash C:\duel\recup_dir.1\*</code> i es comprova que coincideixen exactament amb els originals.</li>
+            </ol>
+            <img src="Pràctica el duel/image11.png" alt="PowerShell Directori recuperat">
+          
+            <h2>3 Assalt 3 · Particions i sistemes de fitxers</h2>
+            <ol>
+              <li>A l'<strong>Administració de discos</strong>, s'observa que el <em>Disco 1</em> (1008 MB) està dividit en dues particions primàries en format NTFS: <code>PROVES (E:)</code> (606 MB) i <code>RADIOLOGIA</code> (400 MB).</li>
+            </ol>
+            <img src="Pràctica el duel/image8.png" alt="Administració de discos">
+            <ol start="2">
+              <li>Mitjançant la comanda <code>fsutil fsinfo ntfsinfo C:\duel\radiologia\</code>, es consulta la informació tècnica del volum NTFS (mida de sector de 512 bytes, mida de clúster de 65.536 bytes / 64 KB, zona MFT, etc.).</li>
+            </ol>
+            <img src="Pràctica el duel/image4.png" alt="PowerShell fsutil ntfsinfo">
+            <ol start="3">
+              <li>Es comparen les propietats de l'arxiu <code>informe.txt</code> a les dues ubicacions: tot i ocupar 3.000 bytes (2,92 KB) reals en ambdós casos, l'espai ocupat en disc varia segons la mida del clúster de cada partició (64,0 KB a <code>C:\duel\radiologia</code> enfront de 4,00 KB a <code>E:\</code>).</li>
+            </ol>
+            <img src="Pràctica el duel/image10.png" alt="Propietats informe.txt a radiologia">
+            <img src="Pràctica el duel/image14.png" alt="Propietats informe.txt a E:">
+            <ol start="4">
+              <li>S'executa <code>C:\duel\porta.ps1 3</code> i s'obté la tercera paraula clau: <strong>DUEL</strong>.</li>
+            </ol>
+            <img src="Pràctica el duel/image19.png" alt="PowerShell Clau Assalt 3">
+          
+            <h2>4 Assalt 4 · Usuaris i permisos</h2>
+            <ol>
+              <li>Mitjançant l'eina <em>Acceso efectivo</em> de Windows i la comanda <code>icacls C:\PixelForge\art</code>, es comprova que només els Administradors, SYSTEM i el grup <code>DESKTOP-F355IPO\artistes</code> (amb permís de modificació <code>M</code>) tenen accés a la carpeta.</li>
+            </ol>
+            <img src="Pràctica el duel/image20.png" alt="Acceso efectivo pau">
+            <img src="Pràctica el duel/image17.png" alt="PowerShell icacls">
+            <ol start="2">
+              <li>Es realitza la prova d'escriptura amb dos usuaris diferents:</li>
+            </ol>
+            <img src="Pràctica el duel/image1.png" alt="Run as PAU - Acceso denegado">
+            <img src="Pràctica el duel/image12.png" alt="Run as ONA - Correcte">
+            <ol start="3">
+              <li>S'executa <code>C:\duel\porta.ps1 4</code> i s'obté la quarta paraula clau: <strong>SUPERAT</strong>.</li>
+            </ol>
+            <img src="Pràctica el duel/image15.png" alt="PowerShell Clau Assalt 4">
+          
+            <h2>5 Assalt 5 · Copies i tasques programades</h2>
+            <ol>
+              <li>S'elimina l'arxiu <code>C:\PixelForge\art\ona.txt</code> i s'executa una simulació de còpia en mirall amb el paràmetre <code>/L</code> (només llistar, sense aplicar canvis):</li>
+            </ol>
+            <img src="Pràctica el duel/image2.png" alt="PowerShell robocopy simulació">
+            <ol start="2">
+              <li>Al <strong>Programador de tasques</strong> de Windows, es configura la tasca <em>Copia de la nit</em> amb dos desencadenadors habilitats: diàriament a les 02:00 h i en iniciar sessió un usuari.</li>
+            </ol>
+            <img src="Pràctica el duel/image18.png" alt="Programador de tasques - Desencadenadors">
+            <ol start="3">
+              <li>Es revisa el registre d'execució amb <code>Get-Content E:\copies\copia.log -Tail 8</code>.</li>
+              <li>S'executa <code>C:\duel\porta.ps1 5</code> i s'obté la cinquena paraula clau: <strong>BRO</strong>.</li>
+            </ol>
+            <img src="Pràctica el duel/image6.png" alt="PowerShell copia.log i Clau Assalt 5">
+
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
 
