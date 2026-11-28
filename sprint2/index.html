@@ -382,61 +382,61 @@ while true; do; done</code></pre>
               <li>S'executa l'script <code>./crea_sala.sh</code> per generar l'escenari.</li>
               <li>Mitjançant <code>lsblk -f /dev/sdc</code>, es comprova que el disc compta amb dues particions en format <code>ext4</code>: <code>/dev/sdc1</code> muntada a <code>/mnt/copies</code> (amb etiqueta <code>copies</code>) i <code>/dev/sdc2</code> muntada a <code>/mnt/caixa</code> (amb etiqueta <code>caixa</code>).</li>
             </ol>
-            <img src="captura_sala0.png" alt="Terminal Sala 0">
+            <img src="Pràctica copies de seguretat/image9.png" alt="Terminal Sala 0">
           
             <h2>Sala 1 · La còpia amb cp</h2>
             <ol>
               <li>L'script <code>./desastre.sh 1</code> simula una pèrdua de dades dins de <code>~/sala</code> (desapareix la carpeta <code>expedients</code>).</li>
               <li>Es llegeix l'arxiu recuperat (<code>cat ~/sala/expedients/clau1.txt</code>) i s'obté la primera paraula clau: <strong>UNA</strong>.</li>
             </ol>
-            <img src="captura_sala1.png" alt="Terminal Sala 1">
+            <img src="Pràctica copies de seguretat/image1.png" alt="Terminal Sala 1">
           
             <h2>Sala 2 · La còpia amb rsync</h2>
             <ol>
               <li>Es realitza una simulació (<code>--dry-run</code>) per veure què s'eliminaria abans d'aplicar canvis reals:</li>
               <li>S'executa la sincronització real enviant els arxius esborrats a un directori de seguretat:</li>
             </ol>
-            <img src="captura_sala2_1.png" alt="Terminal Sala 2 - Dry run">
+            <img src="Pràctica copies de seguretat/image2.png" alt="Terminal Sala 2 - Dry run">
             <ol start="3">
               <li>Es verifica amb <code>ls -R /mnt/copies/esborrats</code> que <code>notes/cita.txt</code> s'ha resguardat correctament.</li>
             </ol>
-            <img src="captura_sala2_2.png" alt="Terminal Sala 2 - Esborrats">
+            <img src="Pràctica copies de seguretat/image4.png" alt="Terminal Sala 2 - Esborrats">
             <ol start="4">
               <li>Es consulta <code>cat ~/sala/fotos/clau2.txt</code> i s'obté la segona paraula clau: <strong>CÒPIA</strong>.</li>
             </ol>
-            <img src="captura_sala2_3.png" alt="Terminal Sala 2 - Clau 2">
+            <img src="Pràctica copies de seguretat/image3.png" alt="Terminal Sala 2 - Clau 2">
           
             <h2>Sala 3 · La imatge amb dd</h2>
             <ol>
               <li>Es compara la suma de verificació SHA-256 entre la partició original i la imatge creada (<code>sudo sha256sum /dev/sdc2 /mnt/copies/caixa.img</code>), confirmant que ambdós hash coincideixen exactament (<code>32cb42a3...</code>).</li>
             </ol>
-            <img src="captura_sala3_1.png" alt="Terminal Sala 3 - sha256sum">
-            <img src="captura_sala3_2.png" alt="Terminal Sala 3 - ls">
+            <img src="Pràctica copies de seguretat/image5.png" alt="Terminal Sala 3 - sha256sum">
+            <img src="Pràctica copies de seguretat/image10.png" alt="Terminal Sala 3 - ls">
             <ol start="2">
               <li>Un cop restaurada o muntada la imatge sobre <code>/mnt/caixa/</code>, es llegeix <code>cat /mnt/caixa/clau3.txt</code> i s'obté la tercera paraula clau: <strong>SENSE</strong>.</li>
             </ol>
-            <img src="captura_sala3_3.png" alt="Terminal Sala 3 - Clau 3">
+            <img src="Pràctica copies de seguretat/image11.png" alt="Terminal Sala 3 - Clau 3">
           
             <h2>Sala 4 · Déjà Dup</h2>
             <ol>
               <li>S'executa <code>./desastre.sh 4</code>, que elimina fitxers de la sala.</li>
               <li>Després de realitzar la restauració amb l'eina Déjà Dup, es comprova la recuperació llegint <code>cat ~/sala/notes/clau4.txt</code>, obtenint la quarta paraula clau: <strong>PROVAR</strong>.</li>
             </ol>
-            <img src="captura_sala4.png" alt="Terminal Sala 4">
+            <img src="Pràctica copies de seguretat/image7.png" alt="Terminal Sala 4">
           
             <h2>Sala 5 · La còpia de cada nit amb cron</h2>
             <ol>
               <li>Mitjançant <code>crontab -l</code>, es verifica que s'ha programat l'execució de l'script <code>/home/dimitar/escape/copia_nit.sh</code> cada dia a les 02:00 h (<code>0 2 * * *</code>).</li>
               <li>Es revisa el registre d'execucions amb <code>cat ~/copies.log</code>, confirmant que la tasca s'ha completat i obtenint la cinquena paraula clau: <strong>NO</strong>.</li>
             </ol>
-            <img src="captura_sala5.png" alt="Terminal Sala 5">
+            <img src="Pràctica copies de seguretat/image8.png" alt="Terminal Sala 5">
           
             <h2>Sala 6 · L'informe diari amb anacron</h2>
             <ol>
               <li>Es consulta el registre generat per la tasca diària amb <code>cat /var/log/informe-sala.log</code>, on es mostra l'estat d'ús del disc <code>/dev/sdc1</code> i la sisena paraula clau: <strong>SERVEIX</strong>.</li>
               <li>Es verifica la data de l'última execució a <code>/var/spool/anacron/cron.daily</code> (<code>20261124</code>).</li>
             </ol>
-            <img src="captura_sala6.png" alt="Terminal Sala 6">
+            <img src="Pràctica copies de seguretat/image6.png" alt="Terminal Sala 6">
             
       <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
     </article>
